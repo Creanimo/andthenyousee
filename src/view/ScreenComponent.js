@@ -1,17 +1,10 @@
 import { immerable, produce } from  "../../node_modules/immer/dist/immer.production.mjs";
 
-/**
- * @typedef {"categoryGrid"} ComponentTypes
- */
-
 export default class ScreenComponent {
     [immerable] = true;
     
     /** @type {string} */
     id;
-
-    /** @type {ComponentTypes} */
-    componentType;
 
     /** @type {string} */
     templatePath;
@@ -34,6 +27,7 @@ export default class ScreenComponent {
         templatePath,
         loadingTemplatePath,
         contentData,
+        callContentData,
     }) {
         this.id = id;
         this.componentType = componentType;
@@ -78,6 +72,10 @@ export default class ScreenComponent {
     }
 
     attachListeners(domElement) {
+
+    }
+
+    destroyListeners(domElement) {
 
     }
 }

@@ -42,7 +42,7 @@ class Screen {
     ) {
         this.screenName = screenName;
         this.screenComponents = screenComponents;
-        this.componentRegistry = componentRegistry;
+        this.#componentRegistry = componentRegistry;
     }
 
     /**
@@ -85,20 +85,27 @@ class Screen {
         return entry;
     }
 
-    /**
-     * Sets a specific container for a component.
-     * @param {string} componentId - The ID of the component.
-     * @param {string} targetContainerId - The ID of the DOM element to append to.
-     */
-    setComponentTargetContainer(componentId, targetContainerId) {
-        this.#componentContainerMap.set(componentId, targetContainerId);
+    renderFreshData(componentId, callData) {
+        const componentEntry = this.#getComponentEntry(componentId);
+        const componentOld = componentEntry.instance;
+        componentOld.destroyListeners(componentEntry.state.domElement);
+        const loadingHtml = componentOld.renderLoading;
+        this.replaceHtmlElementInContainer(componentOld.targetContainerId, loadingHtml);
+        const newData = callData();
+        const componentNew = componentOld.withContentData(data);
+        this.#componentRegistry.set(component.id, {
+            instance: component,
+            state: {
+                isRendered: false,
+                hasEventListeners: false,
+                domElement: null,
+                isMounted: false,
+            },
+        });
     }
 
     mountComponent(componentId) {
-        const componentEntry = this.#getComponentEntry(componentId);
-        const component = componentEntry.instance;
-        const renderedLoadingHtml = component.renderLoading();
-        this.replaceHtmlElementInContainer(componentEntry.targetContainerId, renderedLoadingHtml);
+
     }
 
     replaceHtmlElementInContainer(targetContainerId, htmlElement) {
@@ -139,17 +146,6 @@ class Screen {
                 error,
             );
             return false;
-        }
-    }
-
-    attachEventListeners() {
-        switch (scre) {
-            case value:
-
-                break;
-
-            default:
-                break;
         }
     }
 }
