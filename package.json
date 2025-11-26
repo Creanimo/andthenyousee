@@ -16,13 +16,14 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "clear:dist": "rm -rf dist && mkdir dist",
-    "build:js": "rollup -c",
-    "build:html": "ROARR_LOG=true node src/view/NodeStaticHtmlRenderer.js | npx roarr pretty-print"
-    "build": "clear:dist && build:html && build:js"
+    "build:js": "echo 'rollup currently not in use'",
+    "build:html": "ROARR_LOG=true node src/view/NodeStaticHtmlRenderer.js | npx roarr pretty-print",
+    "build": "npm run build:html && npm run build:js"
   },
   "devDependencies": {
     "immer": "^10.1.1",
+    "rimraf": "^6.1.2",
+    "rollup": "^4.53.3",
     "sass": "^1.90.0"
   },
   "dependencies": {
